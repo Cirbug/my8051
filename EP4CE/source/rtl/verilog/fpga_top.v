@@ -91,46 +91,20 @@ wire rom_cyc;
 	 
 	 
 	 //
-	 // 根据字节地址，返回一个程序字节
-function [7:0] program_byte;
-    input [15:0] addr;
-    begin
-        case (addr)
-            // MOV P1, #00H
-            16'h0000: program_byte = 8'h75;
-            16'h0001: program_byte = 8'h90;
-            16'h0002: program_byte = 8'h00;
+	 // 独立的测试程序 ROM
+// ROM 已移到 program_rom.v；保留同名连线便于现有探针引用。
+wire [31:0] rom_data_r;
+wire        rom_ack_r;
 
-            // SJMP $：停在这里循环
-            16'h0003: program_byte = 8'h80;
-            16'h0004: program_byte = 8'hFE;
-
-            default: program_byte = 8'h00;
-        endcase
-    end
-endfunction
-
-reg [31:0] rom_data_r;
-reg        rom_ack_r;
-
-// 同步读取：数据与应答一起寄存输出
-always @(posedge clk or posedge cpu_rst) begin
-    if (cpu_rst) begin
-        rom_data_r <= 32'h00000000;
-        rom_ack_r  <= 1'b0;
-    end else begin
-        rom_ack_r <= rom_stb && rom_cyc;
-
-        if (rom_stb && rom_cyc) begin
-            rom_data_r <= {
-                program_byte(rom_addr + 16'd3),
-                program_byte(rom_addr + 16'd2),
-                program_byte(rom_addr + 16'd1),
-                program_byte(rom_addr)
-            };
-        end
-    end
-end
+program_rom u_program_rom (
+    .clk      (clk),
+    .cpu_rst  (cpu_rst),
+    .rom_addr (rom_addr),
+    .rom_stb  (rom_stb),
+    .rom_cyc  (rom_cyc),
+    .rom_data (rom_data_r),
+    .rom_ack  (rom_ack_r)
+);
 
 assign rom_data = rom_data_r;
 assign rom_ack  = rom_ack_r;
