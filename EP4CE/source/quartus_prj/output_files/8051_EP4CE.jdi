@@ -1,6 +1,6 @@
 <sld_project_info>
   <project>
-    <hash md5_digest_80b="9c39f58a9d7c25662c82"/>
+    <hash md5_digest_80b="5f5166a8812888a9e2e0"/>
   </project>
   <file_info>
     <file device="EP4CE10F17C8" path="8051_EP4CE.sof" usercode="0xFFFFFFFF"/>
@@ -37,7 +37,7 @@
         <parameter name="sld_advanced_trigger_entity" type="unknown" value="basic,1,"/>
         <parameter name="sld_trigger_level_pipeline" type="unknown" value="1"/>
         <parameter name="sld_trigger_pipeline" type="unknown" value="0"/>
-        <parameter name="sld_ram_pipeline" type="unknown" value="0"/>
+        <parameter name="sld_ram_pipeline" type="unknown" value="1"/>
         <parameter name="sld_counter_pipeline" type="unknown" value="0"/>
         <parameter name="sld_enable_advanced_trigger" type="unknown" value="0"/>
         <parameter name="SLD_ADVANCED_TRIGGER_1" type="string" value="NONE"/>

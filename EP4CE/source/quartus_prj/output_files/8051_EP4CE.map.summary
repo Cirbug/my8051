@@ -1,14 +1,14 @@
-Analysis & Synthesis Status : Successful - Fri Nov 13 22:48:53 2026
+Analysis & Synthesis Status : Successful - Fri Nov 27 00:29:36 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : 8051_EP4CE
 Top-level Entity Name : fpga_top
 Family : Cyclone IV E
-Total logic elements : 3,736
-    Total combinational functions : 2,812
-    Dedicated logic registers : 1,740
-Total registers : 1740
-Total pins : 3
+Total logic elements : 5,031
+    Total combinational functions : 4,013
+    Dedicated logic registers : 2,184
+Total registers : 2184
+Total pins : 12
 Total virtual pins : 0
-Total memory bits : 36,096
+Total memory bits : 167,168
 Embedded Multiplier 9-bit elements : 0
 Total PLLs : 0

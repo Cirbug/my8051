@@ -90,10 +90,30 @@ set_global_assignment -name VERILOG_FILE ../rtl/verilog/oc8051_acc.v
 set_global_assignment -name VERILOG_FILE ../rtl/verilog/generic_dpram.v
 set_global_assignment -name VERILOG_FILE ../rtl/verilog/fpga_top.v
 set_global_assignment -name VERILOG_FILE ../rtl/verilog/program_rom.v
+set_global_assignment -name VERILOG_FILE ../rtl/verilog/download_uart.v
+set_global_assignment -name VERILOG_FILE ../rtl/verilog/uart_program_loader.v
+set_global_assignment -name VERILOG_FILE ../rtl/verilog/download_program_ram.v
+set_global_assignment -name SDC_FILE timing.sdc
+set_location_assignment PIN_N6 -to uart_rx
+set_location_assignment PIN_N5 -to uart_tx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_rx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_tx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[*]
+set_location_assignment PIN_R1 -to ledsd_ds
+set_location_assignment PIN_B1 -to ledsd_shcp
+# This physical board matches the 16/17_seg_595 official tutorial pinout.
+# Confirmed on hardware: latch=K9, /OE=L11 (2020 Pro board revision).
+set_location_assignment PIN_K9 -to ledsd_stcp
+set_location_assignment PIN_L11 -to ledsd_bl
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ledsd_ds
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ledsd_shcp
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ledsd_stcp
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ledsd_bl
 
 
 set_location_assignment PIN_E1 -to clk
-set_location_assignment PIN_L7 -to led
 set_location_assignment PIN_M15 -to rst_n
 set_global_assignment -name ENABLE_SIGNALTAP ON
 set_global_assignment -name USE_SIGNALTAP_FILE stp1.stp
@@ -284,6 +304,14 @@ set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[30] -
 set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[31] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
 set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_trigger_in[24] -to "oc8051_top:u_cpu|wb_clk_i" -section_id auto_signaltap_0
 set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[24] -to "oc8051_top:u_cpu|wb_clk_i" -section_id auto_signaltap_0
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_RAM_PIPELINE=1" -section_id auto_signaltap_0
+set_location_assignment PIN_M6 -to led[1]
+set_location_assignment PIN_L7 -to led[0]
+set_location_assignment PIN_P3 -to led[2]
+set_location_assignment PIN_N3 -to led[3]
+
+
+
+
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name SLD_FILE db/stp1_auto_stripped.stp

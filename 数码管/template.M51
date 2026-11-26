@@ -1,0 +1,54 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    11/27/2026  00:31:34  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+F:\KEIL V5\C51\BIN\BL51.EXE main.obj, F:\Keil v5\C51\LIB\C51S.LIB TO template RAMSIZE (256) CODE (0X0000-0X3FFF)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  F:\Keil v5\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  template (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0002H     UNIT         _DATA_GROUP_
+            IDATA   000AH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0036H     UNIT         ?PR?MAIN?MAIN
+            CODE    0039H     0023H     UNIT         ?PR?_HC595_SEND_BYTE?MAIN
+            CODE    005CH     0018H     UNIT         ?PR?_DISPLAY_DIGIT?MAIN
+            CODE    0074H     000CH     UNIT         ?CO?MAIN
+            CODE    0080H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   template (MAIN)
+
+
+SEGMENT                             DATA_GROUP 
+  +--> CALLED SEGMENT             START    LENGTH
+-------------------------------------------------
+?C_C51STARTUP                     -----    -----
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN                     0008H    0002H
+  +--> ?CO?MAIN
+  +--> ?PR?_DISPLAY_DIGIT?MAIN
+
+?PR?_DISPLAY_DIGIT?MAIN           -----    -----
+  +--> ?PR?_HC595_SEND_BYTE?MAIN
+
+Program Size: data=11.0 xdata=0 code=140
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

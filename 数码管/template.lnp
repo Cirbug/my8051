@@ -1,0 +1,5 @@
+"main.obj",
+"F:\Keil v5\C51\LIB\C51S.LIB"
+TO "template"
+RAMSIZE(256)
+CODE(0x0000-0x3FFF)

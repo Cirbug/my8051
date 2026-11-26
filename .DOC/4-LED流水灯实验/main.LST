@@ -1,0 +1,87 @@
+C51 COMPILER V9.60.7.0   MAIN                                                              11/25/2026 10:55:56 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: F:\Keil v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND TABS(2)
+
+line level    source
+
+   1          /**************************************************************************************
+   2          深圳市普中科技有限公司（PRECHIN 普中）
+   3          技术支持：www.prechin.net
+   4          
+   5          实验名称：LED流水灯实验
+   6          接线说明：  
+   7          实验现象：下载程序后“LED模块”的D1-D8指示左右点亮
+   8          注意事项：                                          
+   9          ***************************************************************************************/
+  10          #include "reg52.h"
+  11          #include "intrins.h"
+  12          
+  13          typedef unsigned int u16; //对系统默认数据类型进行重定义
+  14          typedef unsigned char u8;
+  15          
+  16          #define LED_PORT  P2  //使用宏定义P2端口
+  17          
+  18          /*******************************************************************************
+  19          * 函 数 名       : delay_10us
+  20          * 函数功能     : 延时函数，ten_us=1时，大约延时10us
+  21          * 输    入       : ten_us
+  22          * 输    出       : 无
+  23          *******************************************************************************/
+  24          void delay_10us(u16 ten_us)
+  25          {
+  26   1        while(ten_us--);  
+  27   1      }
+  28          
+  29          /*******************************************************************************
+  30          * 函 数 名       : main
+  31          * 函数功能     : 主函数
+  32          * 输    入       : 无
+  33          * 输    出       : 无
+  34          *******************************************************************************/
+  35          void main()
+  36          { 
+  37   1          u8 i=0;
+  38   1      
+  39   1        LED_PORT=~0x01;
+  40   1        delay_10us(50000);
+  41   1        while(1)
+  42   1        {
+  43   2          //方法1：使用移位+循环实现流水灯
+  44   2      //    for(i=0;i<8;i++)
+  45   2      //    {
+  46   2      //      LED_PORT=~(0x01<<i);  //将1右移i位，然后取反将结果赋值到LED_PORT
+  47   2      //      delay_10us(50000);
+  48   2      //    }
+  49   2          
+  50   2          //方法2：使用循环+_crol_或_cror_函数实现流水灯
+  51   2          for(i=0;i<7;i++)   //将led左移一位
+  52   2          {                   
+  53   3            LED_PORT=_crol_(LED_PORT,1);
+  54   3            delay_10us(50000);  
+  55   3          }
+C51 COMPILER V9.60.7.0   MAIN                                                              11/25/2026 10:55:56 PAGE 2   
+
+  56   2          for(i=0;i<7;i++)  //将led右移一位
+  57   2          {
+  58   3            LED_PORT=_cror_(LED_PORT,1);
+  59   3            delay_10us(50000);  
+  60   3          } 
+  61   2        }   
+  62   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     70    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

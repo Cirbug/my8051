@@ -15,14 +15,43 @@ function [7:0] program_byte;
     input [15:0] addr;
     begin
         case (addr)
-            // MOV P1, #00H
-            16'h0000: program_byte = 8'h75;
-            16'h0001: program_byte = 8'h90;
-            16'h0002: program_byte = 8'h00;
-
-            // SJMP $: jump to this instruction at address 0003H.
-            16'h0003: program_byte = 8'h80;
-            16'h0004: program_byte = 8'hFE;
+            // Active-low LEDs: P1 = FE, FD, FB, F7, then repeat.
+            // 0000: MOV A,#0FEH
+            16'h0000: program_byte = 8'h74;
+            16'h0001: program_byte = 8'hFE;
+            // 0002: MOV P1,A
+            16'h0002: program_byte = 8'hF5;
+            16'h0003: program_byte = 8'h90;
+            // Three nested delay loops; duration depends on CPU clock/CPI.
+            // 0004: MOV R5,#20
+            16'h0004: program_byte = 8'h7D;
+            16'h0005: program_byte = 8'd20;
+            // 0006: MOV R6,#250
+            16'h0006: program_byte = 8'h7E;
+            16'h0007: program_byte = 8'd250;
+            // 0008: MOV R7,#250
+            16'h0008: program_byte = 8'h7F;
+            16'h0009: program_byte = 8'd250;
+            // 000A: DJNZ R7,000A
+            16'h000A: program_byte = 8'hDF;
+            16'h000B: program_byte = 8'hFE;
+            // 000C: DJNZ R6,0008
+            16'h000C: program_byte = 8'hDE;
+            16'h000D: program_byte = 8'hFA;
+            // 000E: DJNZ R5,0006
+            16'h000E: program_byte = 8'hDD;
+            16'h000F: program_byte = 8'hF6;
+            // 0010: RL A
+            16'h0010: program_byte = 8'h23;
+            // 0011: CJNE A,#0EFH,0002
+            16'h0011: program_byte = 8'hB4;
+            16'h0012: program_byte = 8'hEF;
+            16'h0013: program_byte = 8'hEE;
+            // 0014: MOV A,#0FEH; SJMP 0002
+            16'h0014: program_byte = 8'h74;
+            16'h0015: program_byte = 8'hFE;
+            16'h0016: program_byte = 8'h80;
+            16'h0017: program_byte = 8'hEA;
 
             default: program_byte = 8'h00;
         endcase
